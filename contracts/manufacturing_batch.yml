@@ -1,0 +1,30 @@
+contract_name: manufacturing_batch_v1
+dataset: manufacturing.batch
+version: 1.0.0
+owner: manufacturing-data-team
+description: Batch records, one row per production lot
+columns:
+  - name: batch_id
+    type: string
+    required: true
+    unique: true
+    description: Batch number
+  - name: compound_code
+    type: string
+    required: true
+    classification: CONF_IP
+    description: Internal code of the compound produced (agrees with rule AR_COMPOUND_CODE)
+  - name: batch_date
+    type: date
+    required: true
+    classification: INTERNAL
+    description: Production date (no attribute rule covers it, so the label comes from the contract alone)
+  - name: yield_pct
+    type: double
+    required: false
+    description: Yield in percent
+  - name: site_code
+    type: string
+    required: true
+    classification: CONF_IP
+    description: Manufacturing site (contract says CONF_IP, rule AR_SITE says INTERNAL - a conflict for review)

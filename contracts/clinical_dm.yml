@@ -1,0 +1,46 @@
+# Simplified data contract for clinical.dm (loosely based on the Open Data Contract Standard)
+contract_name: clinical_dm_v1
+dataset: clinical.dm
+version: 1.0.0
+owner: clinical-data-management
+description: Subject demographics, one row per trial subject (CDISC SDTM DM domain)
+columns:
+  - name: usubjid
+    type: string
+    required: true
+    unique: true
+    classification: PHI
+    description: Unique subject identifier across the program
+  - name: subjid
+    type: string
+    required: true
+    description: Subject identifier within the study
+  - name: sex
+    type: string
+    required: true
+    allowed_values: [M, F, U]
+    description: Sex of the subject
+  - name: brthdtc
+    type: date
+    required: false
+    classification: PHI
+    description: Date of birth
+  - name: siteid
+    type: string
+    required: true
+    description: Trial site identifier
+  - name: site_country
+    type: string
+    required: true
+    classification: INTERNAL
+    description: Country of the trial site
+  - name: investigator_email
+    type: string
+    required: false
+    classification: PII
+    description: Email of the site investigator
+  - name: armcd
+    type: string
+    required: true
+    allowed_values: [NIVO, PBO]
+    description: Planned treatment arm code

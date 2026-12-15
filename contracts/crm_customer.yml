@@ -1,0 +1,34 @@
+contract_name: crm_customer_v1
+dataset: crm.customer
+version: 1.0.0
+owner: commercial-data-team
+description: Healthcare professional (HCP) master data
+columns:
+  - name: customer_id
+    type: bigint
+    required: true
+    unique: true
+    classification: INTERNAL
+    description: CRM identifier of the HCP
+  - name: full_name
+    type: string
+    required: true
+    classification: PII
+    description: Full name of the HCP
+  - name: contact_email
+    type: string
+    required: false
+    description: Preferred contact email
+  - name: phone_number
+    type: string
+    required: false
+    description: Mobile number in E.164 format
+  - name: specialty
+    type: string
+    required: true
+    description: Medical specialty
+  - name: npi_number
+    type: string
+    required: false
+    classification: PII
+    description: Declared in the contract but not yet delivered by the source (shows up in validation)
