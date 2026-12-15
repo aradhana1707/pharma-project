@@ -1,0 +1,19 @@
+# Declarative Automation Bundle for the BMS-style data governance POC
+bundle:
+  name: bms-governance-poc
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catalog that holds the whole POC (source data, gov, kg)
+    default: bms_gov_poc
+  create_catalog:
+    description: "yes = create the catalog, no = use an existing one"
+    default: "yes"
+
+targets:
+  dev:
+    mode: development
+    default: true
