@@ -1,0 +1,38 @@
+resources:
+  jobs:
+    governance_core:
+      name: bms-governance-core
+      description: Attribute-rule classification - metadata + contracts + selected samples -> explainable results -> review -> tags + ABAC -> validation
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: create_catalog
+          default: ${var.create_catalog}
+      # No cluster settings: runs on serverless compute
+      tasks:
+        - task_key: c00_setup
+          notebook_task: {notebook_path: ../src/core/00_setup.py}
+        - task_key: c01_source_data
+          depends_on: [{task_key: c00_setup}]
+          notebook_task: {notebook_path: ../src/core/01_generate_source_data.py}
+        - task_key: c02_config
+          depends_on: [{task_key: c01_source_data}]
+          notebook_task: {notebook_path: ../src/core/02_config_tables.py}
+        - task_key: c03_contracts
+          depends_on: [{task_key: c02_config}]
+          notebook_task: {notebook_path: ../src/core/03_data_contracts.py}
+        - task_key: c04_metadata
+          depends_on: [{task_key: c02_config}]
+          notebook_task: {notebook_path: ../src/core/04_extract_metadata.py}
+        - task_key: c05_classify
+          depends_on: [{task_key: c03_contracts}, {task_key: c04_metadata}]
+          notebook_task: {notebook_path: ../src/core/05_classification_engine.py}
+        - task_key: c07_tags_masks
+          depends_on: [{task_key: c05_classify}]
+          notebook_task: {notebook_path: ../src/core/07_apply_tags_and_masks.py}
+        - task_key: c08_abac
+          depends_on: [{task_key: c07_tags_masks}]
+          notebook_task: {notebook_path: ../src/core/08_apply_abac_policies.py}
+        - task_key: c09_validate
+          depends_on: [{task_key: c08_abac}]
+          notebook_task: {notebook_path: ../src/core/09_validate.py}

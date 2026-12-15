@@ -1,0 +1,20 @@
+resources:
+  jobs:
+    governance_kg_enhancement:
+      name: bms-governance-kg-enhancement
+      description: Optional layer - ontology, knowledge graph, ontology/lineage suggestions into the review queue. Run after the core job.
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+      tasks:
+        - task_key: e1_ontology
+          notebook_task: {notebook_path: ../src/enhancement/E1_ontology.py}
+        - task_key: e2_graph
+          depends_on: [{task_key: e1_ontology}]
+          notebook_task: {notebook_path: ../src/enhancement/E2_build_knowledge_graph.py}
+        - task_key: e3_infer
+          depends_on: [{task_key: e2_graph}]
+          notebook_task: {notebook_path: ../src/enhancement/E3_validate_and_infer.py}
+        - task_key: e4_explore
+          depends_on: [{task_key: e3_infer}]
+          notebook_task: {notebook_path: ../src/enhancement/E4_explore_graph.py}
